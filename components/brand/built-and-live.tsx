@@ -108,7 +108,10 @@ function DeviceFrame({ app }: { app: LiveApp }) {
             tabIndex={interactive ? 0 : -1}
             aria-hidden={interactive ? undefined : true}
             className={`absolute left-0 top-0 origin-top-left border-0 bg-black transition-opacity duration-700 motion-reduce:transition-none ${showLive ? "opacity-100" : "opacity-0"} ${interactive ? "" : "pointer-events-none"}`}
-            style={{ width: APP_W, height: APP_H, transform: `scale(${scale})` }}
+            /* maxWidth none: a host stylesheet rule like iframe { max-width: 100% }
+               (successupgrade.ai has one) would squeeze the 390px app to the
+               frame's width before the scale, leaving it a third too narrow. */
+            style={{ width: APP_W, height: APP_H, maxWidth: "none", transform: `scale(${scale})` }}
           />
         )}
         {!interactive && (
@@ -150,7 +153,7 @@ export function BuiltAndLive({ id = "built-and-live", className = "" }: { id?: s
             <h3 className="mt-7 font-display text-[15px] font-normal uppercase tracking-[0.14em] text-[#FAF8F5]">
               {app.name}
             </h3>
-            <p className="mt-2 max-w-[270px] text-[15px] leading-relaxed text-[#B8B0A8]">{app.line}</p>
+            <p className="mt-2 max-w-[270px] flex-1 text-[15px] leading-relaxed text-[#B8B0A8]">{app.line}</p>
             <a
               href={app.url}
               target="_blank"
