@@ -26,13 +26,15 @@ export const CTA_LABEL = "Book a strategy call";
 export const CTA_NOTE = "Free, 30 minutes.";
 
 /* The only stats used anywhere. */
+/* Non breaking spaces (\u00a0) keep "15 years", "50+ shows", "7 networks" and
+   each network name whole when the line wraps on a phone. */
 export const PROOF = {
-  years: "15 years producing network TV",
-  shows: "50+ shows",
-  networks: ["Hallmark", "Food Network", "NBC", "USA Network", "VH1", "MTV", "BET"],
+  years: "15\u00a0years producing network\u00a0TV",
+  shows: "50+\u00a0shows",
+  networks: ["Hallmark", "Food\u00a0Network", "NBC", "USA\u00a0Network", "VH1", "MTV", "BET"],
 } as const;
 export const PROOF_LINE =
-  "15 years producing network TV. 50+ shows. 7 networks: Hallmark, Food Network, NBC, USA Network, VH1, MTV, BET.";
+  "15\u00a0years producing network\u00a0TV. 50+\u00a0shows. 7\u00a0networks: Hallmark, Food\u00a0Network, NBC, USA\u00a0Network, VH1, MTV, BET.";
 
 export const PERSON = {
   name: "Jotham Hall",
