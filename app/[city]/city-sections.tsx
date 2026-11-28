@@ -18,6 +18,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Mail, MessageSquare, Phone } from "lucide-react";
 import type { Faq, Offer, ProofVenture, Step } from "@/lib/city-data";
+import { CONTACT, CTA_LABEL, PROOF } from "@/lib/brand";
 
 /*
   Card lists from md: two across, three from lg. An odd card left alone at
@@ -32,13 +33,7 @@ const cardItem =
 // DirectContact's lines open below the pair, across both columns.
 const buttonPair = "space-y-2.5 md:space-y-0 md:mx-auto md:max-w-xl md:grid md:grid-cols-2 md:gap-x-3 md:gap-y-1.5";
 
-const networks = ["Hallmark", "Food Network", "VH1", "MTV", "USA Network", "NBC", "BET"];
-
-const stats = [
-  { value: "50+", label: "TV Credits" },
-  { value: "15", label: "Years in TV" },
-  { value: "7", label: "Networks" },
-];
+const networks = PROOF.networks;
 
 export function BookButton({ onBook }: { onBook: () => void }) {
   return (
@@ -47,8 +42,7 @@ export function BookButton({ onBook }: { onBook: () => void }) {
       onClick={onBook}
       className="w-full py-3.5 bg-[#D4A853] text-[#0D0D0D] text-sm font-medium tracking-wide hover:bg-[#E8C97A] transition-colors flex items-center justify-center gap-2 pointer-coarse:active:scale-[0.97]"
     >
-      Book a Strategy Call
-      <ArrowRight className="w-4 h-4" />
+      {CTA_LABEL}
     </button>
   );
 }
@@ -56,7 +50,7 @@ export function BookButton({ onBook }: { onBook: () => void }) {
 const contactLinks = [
   { href: "tel:+15106809100", label: "Call (510) 680-9100", icon: Phone },
   { href: "sms:+15106934083", label: "Text (510) 693-4083", icon: MessageSquare },
-  { href: "mailto:bigfilmsonly@gmail.com", label: "Email bigfilmsonly@gmail.com", icon: Mail },
+  { href: CONTACT.emailHref, label: `Email ${CONTACT.email}`, icon: Mail },
 ];
 
 /*
@@ -106,7 +100,7 @@ export function Hero({
 }) {
   // From md: the top space, the portrait and the gaps around them follow the
   // window's height (each reaching its full size on a tall window), so
-  // Book a Strategy Call clears the tab bar on short laptop screens too.
+  // The booking button shows on the first screen of short laptop screens too.
   return (
     <header className="px-6 pt-24 pb-14 md:px-10 md:pt-[clamp(5rem,13vh,8rem)] md:pb-20 text-center">
       <div className="mx-auto max-w-3xl">
@@ -158,17 +152,14 @@ export function ProofSection({ ventures }: { ventures: ProofVenture[] }) {
         <SectionHeading
           label="Track Record"
           title="Proven on Network TV and the App Store"
-          intro="Talent producer on Finding Mr. Christmas, Ciao House, and Temptation Island. Now I build apps and the systems behind them."
+          intro="Credits include Finding Mr. Christmas, Ciao House, and Temptation Island. Now I build apps and the systems behind them."
         />
 
-        <div className="grid grid-cols-3 border-y border-[#3D3A35]/60 py-5 md:py-8 md:mx-auto md:max-w-3xl">
-          {stats.map((stat, i) => (
-            <div key={stat.label} className={`text-center ${i > 0 ? "border-l border-[#3D3A35]/60" : ""}`}>
-              <p className="font-display text-2xl md:text-4xl text-[#FAF8F5] tracking-wide">{stat.value}</p>
-              <p className="text-xs md:text-sm tracking-[0.08em] md:tracking-[0.12em] uppercase text-[#8A837B] mt-1 md:mt-2">{stat.label}</p>
-            </div>
-          ))}
-        </div>
+        {/* The proof line, the only numbers on the site (lib/brand.ts). */}
+        <p className="border-y border-[#3D3A35]/60 py-5 text-center font-display text-[15px] uppercase leading-relaxed tracking-[0.14em] text-[#FAF8F5] text-balance md:mx-auto md:max-w-3xl md:py-8 md:text-xl">
+          <span className="inline-block">{PROOF.years}.</span> <span className="inline-block">{PROOF.shows}.</span>{" "}
+          <span className="inline-block">{PROOF.networks.length} networks.</span>
+        </p>
         <ul className="mt-5 md:mt-7 flex flex-wrap justify-center gap-x-5 md:gap-x-8 gap-y-2 text-[11px] md:text-xs tracking-[0.15em] uppercase text-[#8A837B]">
           {networks.map((network) => (
             <li key={network} className="whitespace-nowrap">

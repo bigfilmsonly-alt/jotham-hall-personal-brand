@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { FooterSection } from "@/components/landing/footer-section";
 import { useBooking } from "@/components/booking-provider";
+import { CTA_LABEL } from "@/lib/brand";
 import { ContactForm, DirectContactList } from "@/components/landing/contact-modal";
 import { SiteHeader } from "@/components/site-header";
 
@@ -18,7 +19,7 @@ import { SiteHeader } from "@/components/site-header";
   at reading width, then the closing card.
 
   The hero's top space and portrait follow the window's height from md: up,
-  so Book a Strategy Call stays above the tab bar on short laptop screens.
+  so the booking button shows on the first screen of short laptop screens.
 */
 
 const faqs = [
@@ -67,15 +68,14 @@ export default function ContactPage() {
             Let&apos;s Talk
           </h1>
           <p className="text-[15px] text-[#B8B0A8] leading-relaxed text-balance max-w-[320px] mx-auto mb-8 md:text-lg lg:text-xl md:max-w-xl md:mb-10">
-            Book a free strategy call, or reach me directly. I answer every message myself.
+            Book a strategy call, free and 30 minutes, or reach me directly. I answer every message myself.
           </p>
           <button
             type="button"
             onClick={openCalendly}
             className="w-full py-3.5 bg-[#D4A853] text-[#0D0D0D] text-sm font-medium tracking-wide hover:bg-[#E8C97A] transition-colors flex items-center justify-center gap-2 pointer-coarse:active:scale-[0.97] md:w-fit md:min-w-[280px] md:px-10 md:mx-auto"
           >
-            Book a Strategy Call
-            <ArrowRight className="w-4 h-4" />
+            {CTA_LABEL}
           </button>
         </header>
 
@@ -128,15 +128,14 @@ export default function ContactPage() {
         <section className="mx-6 mb-16 px-6 py-10 bg-[#1A1A1A] border border-[#3D3A35] text-center md:mx-auto md:mb-24 md:max-w-2xl md:px-12 md:py-16">
           <h2 className="font-display text-lg tracking-[0.12em] uppercase text-balance text-[#FAF8F5] mb-3 md:text-2xl md:mb-4">Ready When You Are</h2>
           <p className="text-sm text-[#B8B0A8] leading-relaxed text-balance mb-7 max-w-[280px] mx-auto md:text-base md:max-w-md md:mb-9">
-            Pick a time that suits you. The call is free.
+            Pick a time that suits you. The call is free and takes 30 minutes.
           </p>
           <button
             type="button"
             onClick={openCalendly}
             className="w-full py-3.5 bg-[#D4A853] text-[#0D0D0D] text-sm font-medium tracking-wide hover:bg-[#E8C97A] transition-colors flex items-center justify-center gap-2 pointer-coarse:active:scale-[0.97] md:w-fit md:min-w-[280px] md:px-10 md:mx-auto"
           >
-            Book a Strategy Call
-            <ArrowRight className="w-4 h-4" />
+            {CTA_LABEL}
           </button>
         </section>
 

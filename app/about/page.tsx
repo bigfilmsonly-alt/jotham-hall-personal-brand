@@ -117,7 +117,8 @@ export default function AboutPage() {
           <h2 className={`mt-4 ${heading}`}>Fifteen Years Behind the Camera</h2>
           {/* The proof line, the only numbers on the site (lib/brand.ts). */}
           <p className="mx-auto mt-8 max-w-3xl border-y border-[#3D3A35]/60 py-6 font-display text-[15px] uppercase leading-relaxed tracking-[0.14em] text-[#FAF8F5] text-balance md:mt-12 md:py-9 md:text-xl">
-            {PROOF.years}. {PROOF.shows}. {PROOF.networks.length} networks.
+            <span className="inline-block">{PROOF.years}.</span> <span className="inline-block">{PROOF.shows}.</span>{" "}
+            <span className="inline-block">{PROOF.networks.length} networks.</span>
           </p>
           {/* From md up the first sentence holds its own line, so no line ends on
               a lone "I". The span is inline on the phone. */}

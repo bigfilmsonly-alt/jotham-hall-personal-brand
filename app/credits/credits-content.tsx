@@ -137,7 +137,8 @@ export function CreditsContent() {
           <div className="mx-auto max-w-5xl">
             {/* The proof line, the only numbers on the site (lib/brand.ts). */}
             <p className="border-y border-[#3D3A35]/60 py-6 text-center font-display text-[15px] uppercase leading-relaxed tracking-[0.14em] text-[#FAF8F5] text-balance md:py-9 md:text-xl">
-              {PROOF.years}. {PROOF.shows}. {PROOF.networks.length} networks.
+              <span className="inline-block">{PROOF.years}.</span> <span className="inline-block">{PROOF.shows}.</span>{" "}
+              <span className="inline-block">{PROOF.networks.length} networks.</span>
             </p>
 
             <p className="mt-8 md:mt-12 text-[11px] md:text-xs tracking-[0.15em] uppercase text-[#8A837B] text-center">

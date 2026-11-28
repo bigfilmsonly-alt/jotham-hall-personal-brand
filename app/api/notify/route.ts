@@ -36,7 +36,7 @@ const signature = `
 
 const calendlyButton = `
   <p style="margin: 24px 0;">
-    <a href="https://calendly.com/bigfilmsonly/30min" style="display: inline-block; background: #D4A853; color: #0D0D0D; padding: 14px 28px; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 0.5px;">Book a free strategy call</a>
+    <a href="https://calendly.com/bigfilmsonly/30min" style="display: inline-block; background: #D4A853; color: #0D0D0D; padding: 14px 28px; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 0.5px;">Book a strategy call</a>
   </p>
 `;
 
@@ -109,7 +109,7 @@ export async function POST(req: NextRequest) {
     let notifyHtml = "";
 
     if (type === "contact") {
-      notifySubject = `New Lead: ${data.name} — ${data.service || "No service selected"}`;
+      notifySubject = `New Lead: ${data.name}, ${data.service || "No service selected"}`;
       const rows = [
         ["Name", data.name, true],
         ["Email", data.email],
@@ -134,7 +134,7 @@ export async function POST(req: NextRequest) {
         <p style="margin-top: 24px; color: #5C5750; font-size: 11px;">From jothamhall.com contact form</p>
       `);
     } else if (type === "quiz") {
-      notifySubject = `Quiz Result: ${data.name || "Anonymous"} scored ${data.score}/20 — ${data.result_type}`;
+      notifySubject = `Quiz Result: ${data.name || "Anonymous"} scored ${data.score}/20, ${data.result_type}`;
       notifyHtml = wrap(`
         <h2 style="color: #D4A853; font-size: 20px; margin: 0 0 20px 0; font-family: serif; text-transform: uppercase; letter-spacing: 2px;">New Quiz Completion</h2>
         <table style="width: 100%; border-collapse: collapse;">
@@ -154,7 +154,7 @@ export async function POST(req: NextRequest) {
         <p style="margin-top: 24px; color: #5C5750; font-size: 11px;">From jothamhall.com</p>
       `);
     } else if (type === "calendly") {
-      notifySubject = "New Calendly Booking — someone just booked a call";
+      notifySubject = "New Calendly Booking: someone just booked a call";
       notifyHtml = wrap(`
         <h2 style="color: #D4A853; font-size: 20px; margin: 0 0 20px 0; font-family: serif; text-transform: uppercase; letter-spacing: 2px;">New Call Booked</h2>
         <p style="color: #FAF8F5; font-size: 15px;">Someone just booked a strategy call through jothamhall.com.</p>
@@ -184,7 +184,7 @@ export async function POST(req: NextRequest) {
       await getResend().emails.send({
         from: FROM,
         to: data.email,
-        subject: "You're on my radar — here's what's next",
+        subject: "You're on my radar. Here's what's next",
         html: wrap(`
           <p style="font-size: 16px; line-height: 1.7; color: #FAF8F5;">Hey ${firstName},</p>
           <p style="font-size: 15px; line-height: 1.7;">Got your submission. I personally review every inquiry within 24 hours.</p>
@@ -240,7 +240,7 @@ export async function POST(req: NextRequest) {
       await getResend().emails.send({
         from: FROM,
         to: data.email,
-        subject: "Welcome — you're in",
+        subject: "Welcome, you're in",
         html: wrap(`
           <p style="font-size: 16px; line-height: 1.7; color: #FAF8F5;">Hey,</p>
           <p style="font-size: 15px; line-height: 1.7;">You're on the list. I send insights on AI automation, revenue systems, and scaling businesses that actually work.</p>

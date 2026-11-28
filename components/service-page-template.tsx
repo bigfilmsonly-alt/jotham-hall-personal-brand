@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Check, Mail, MessageSquare, Phone, Tv } from "lucide-react";
 import { useBooking } from "@/components/booking-provider";
+import { BTN_PRIMARY, CTA_LABEL, CTA_NOTE } from "@/lib/brand";
 import { SiteHeader } from "@/components/site-header";
 import { FooterSection } from "@/components/landing/footer-section";
 import { getVenture } from "@/lib/ventures";
@@ -45,11 +46,6 @@ const desktopButton = "md:w-fit md:min-w-[280px] md:px-10 md:mx-auto";
 // Section containers from md up: card grids and wide sections, or reading width.
 const SECTION_WIDTH = { wide: "max-w-5xl", read: "max-w-2xl" } as const;
 
-const directContacts = [
-  { href: "tel:+15106809100", label: "Call (510) 680-9100", icon: Phone },
-  { href: "sms:+15106934083", label: "Text (510) 693-4083", icon: MessageSquare },
-  { href: "mailto:bigfilmsonly@gmail.com", label: "Email bigfilmsonly@gmail.com", icon: Mail },
-];
 
 /*
   One H1, one supporting sentence, one button. The TV record is not repeated
@@ -78,11 +74,12 @@ export function ServiceHero({
         <p className="mt-5 md:mt-7 text-base md:text-lg lg:text-xl leading-relaxed text-[#B8B0A8] text-balance md:mx-auto md:max-w-2xl">
           {intro}
         </p>
-        <button type="button" onClick={onBook} className={`mt-8 md:mt-10 ${primaryButton} ${desktopButton}`}>
-          Book a Strategy Call
-          <ArrowRight aria-hidden="true" className="w-4 h-4" />
-        </button>
-        <p className="mt-3 text-[13px] md:text-sm text-[#8A837B]">Free 30 minute call with me</p>
+        <div className="mt-8 flex flex-col items-center md:mt-10">
+          <button type="button" onClick={onBook} className={BTN_PRIMARY}>
+            {CTA_LABEL}
+          </button>
+          <p className="mt-3 text-[11px] uppercase tracking-[0.2em] text-[#8A837B]">{CTA_NOTE}</p>
+        </div>
       </div>
     </header>
   );
@@ -302,10 +299,9 @@ export function ServiceFaqs({ faqs }: { faqs: ServiceFaq[] }) {
   );
 }
 
-// The last word on every page: book, or reach me directly. A centered card on a desktop, its two buttons side by side.
+// The last word on every page: one action, the strategy call. Call, text and
+// email sit right below in the footer.
 export function ServiceClosing({ headline, line, onBook }: { headline: string; line: string; onBook: () => void }) {
-  const [showContact, setShowContact] = useState(false);
-
   return (
     <section className="px-6 pb-12 md:px-10 md:pb-20">
       <div className="px-6 py-10 md:px-12 md:py-16 bg-[#1A1A1A] border border-[#3D3A35] text-center md:mx-auto md:max-w-3xl">
@@ -315,35 +311,12 @@ export function ServiceClosing({ headline, line, onBook }: { headline: string; l
         <p className="mt-3 mb-7 md:mt-4 md:mb-10 text-[15px] md:text-[17px] leading-relaxed text-[#B8B0A8] text-balance md:mx-auto md:max-w-xl">
           {line}
         </p>
-        <div className="md:grid md:grid-cols-2 md:gap-3 md:mx-auto md:max-w-xl">
-          <button type="button" onClick={onBook} className={primaryButton}>
-            Book a Strategy Call
-            <ArrowRight aria-hidden="true" className="w-4 h-4" />
+        <div className="flex flex-col items-center">
+          <button type="button" onClick={onBook} className={BTN_PRIMARY}>
+            {CTA_LABEL}
           </button>
-          <button
-            type="button"
-            onClick={() => setShowContact((open) => !open)}
-            aria-expanded={showContact}
-            className={`mt-2.5 md:mt-0 ${secondaryButton}`}
-          >
-            <Phone aria-hidden="true" className="w-3.5 h-3.5" />
-            Call, Text, or Email
-          </button>
+          <p className="mt-3 text-[11px] uppercase tracking-[0.2em] text-[#8A837B]">{CTA_NOTE}</p>
         </div>
-        {showContact && (
-          <div className="mt-2.5 md:mt-3 space-y-1.5 text-left md:mx-auto md:max-w-xl">
-            {directContacts.map((contact) => (
-              <a
-                key={contact.href}
-                href={contact.href}
-                className="flex items-center gap-3 px-4 py-3 border border-[#3D3A35] hover:border-[#D4A853]/40 transition-colors pointer-coarse:active:scale-[0.98]"
-              >
-                <contact.icon aria-hidden="true" className="w-4 h-4 shrink-0 text-[#D4A853]" />
-                <span className="min-w-0 text-sm text-[#B8B0A8]">{contact.label}</span>
-              </a>
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );

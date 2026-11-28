@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { X, Phone, MessageSquare, Mail, ArrowRight, Check } from "lucide-react";
 import { InlineWidget, useCalendlyEventListener } from "react-calendly";
 import { trackEvent } from "@/lib/tracking";
+import { CALENDLY, CONTACT, CTA_LABEL } from "@/lib/brand";
 
 interface CalendlyModalProps {
   isOpen: boolean;
@@ -27,7 +28,7 @@ interface CalendlyModalProps {
 const directLines = [
   { label: "Call", action: "Call me directly", detail: "(510) 680-9100", href: "tel:+15106809100", icon: Phone },
   { label: "Text", action: "Send a text", detail: "(510) 693-4083", href: "sms:+15106934083", icon: MessageSquare },
-  { label: "Email", action: "Email me", detail: "bigfilmsonly@gmail.com", href: "mailto:bigfilmsonly@gmail.com", icon: Mail },
+  { label: "Email", action: "Email me", detail: CONTACT.email, href: CONTACT.emailHref, icon: Mail },
 ];
 
 /*
@@ -164,7 +165,7 @@ export function CalendlyModal({ isOpen, onClose }: CalendlyModalProps) {
           <span aria-hidden="true" />
           <div className="min-w-0 text-center">
             <p className="text-xs tracking-[0.15em] uppercase text-[#D4A853]">
-              {booked ? "You're Booked" : "Book a Strategy Call"}
+              {booked ? "You're Booked" : CTA_LABEL}
             </p>
             <h2
               id={titleId}
@@ -239,16 +240,14 @@ export function CalendlyModal({ isOpen, onClose }: CalendlyModalProps) {
             }`}
           >
             <InlineWidget
-              url="https://calendly.com/bigfilmsonly/30min"
+              url={CALENDLY.url}
               styles={{ height: "100%", minHeight: "0" }}
               iframeTitle="Book a strategy call with Jotham Hall"
               LoadingSpinner={CalendarLoading}
+              // Calendly's embed colors from lib/brand.ts: black ground, off-white text, gold primary.
               pageSettings={{
-                backgroundColor: "0d0d0d",
-                primaryColor: "D4A853",
-                textColor: "FAF8F5",
+                ...CALENDLY.pageSettings,
                 hideLandingPageDetails: true,
-                hideGdprBanner: true,
                 // The dialog's own header names the call, so Calendly's account header stays hidden.
                 hideEventTypeDetails: true,
               }}

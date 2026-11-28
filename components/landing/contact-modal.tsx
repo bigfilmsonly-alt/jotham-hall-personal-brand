@@ -37,7 +37,7 @@ function sanitize(str: string | null): string | null {
   return str.replace(/[<>]/g, "").trim().slice(0, 500);
 }
 
-// One set of questions since the Speaking page came down (Nov 28, 2026).
+// One set of questions (Nov 28, 2026).
 export type ContactVariant = "business";
 
 interface ContactModalProps {

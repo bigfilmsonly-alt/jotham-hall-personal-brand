@@ -48,11 +48,11 @@ export type Service = {
   meta: { description: string; keywords: string[] };
 };
 
-// The TV record on every proof grid. Verified on /credits: 50+ credits, 2008 to present.
+// The TV record on every proof grid: the proof line in lib/brand.ts, nothing more.
 export const tvProof = {
-  label: "15 Years · 50+ Credits",
+  label: "15 Years · 50+ Shows",
   name: "Network TV",
-  note: "Talent producer on Temptation Island, Ciao House, and Finding Mr. Christmas.",
+  note: "Credits include Finding Mr. Christmas, Ciao House, and Temptation Island.",
 };
 
 const callFaq: ServiceFaq = {
@@ -132,7 +132,7 @@ export const services: Service[] = [
     ],
     closing: {
       headline: "Ready to hand off the busywork?",
-      line: "Book a free 30 minute call, and we'll pick the first thing to automate.",
+      line: "On a free, 30 minute strategy call, we'll pick the first thing to automate.",
     },
     meta: {
       description:
@@ -190,11 +190,11 @@ export const services: Service[] = [
     ],
     closing: {
       headline: "Ready to stop losing leads?",
-      line: "Book a free 30 minute call, and we'll find the gaps in your follow up.",
+      line: "On a free, 30 minute strategy call, we'll find the gaps in your follow up.",
     },
     meta: {
       description:
-        "Lead capture, instant follow up, booking, and tracking built as one system, so more of your leads become clients. Book a free strategy call.",
+        "Lead capture, instant follow up, booking, and tracking built as one system, so more of your leads become clients. Book a strategy call.",
       keywords: ["revenue systems", "lead follow up", "sales pipeline", "CRM setup", "client acquisition", "Jotham Hall"],
     },
   },
@@ -242,11 +242,11 @@ export const services: Service[] = [
     ],
     closing: {
       headline: "Ready for a plan?",
-      line: "Book a free 30 minute call, and bring your next big decision.",
+      line: "Bring your next big decision to a free, 30 minute strategy call.",
     },
     meta: {
       description:
-        "A clear diagnosis, a focused 90 day plan, and advice while you execute, for owners facing their next big decision. Book a free strategy call.",
+        "A clear diagnosis, a focused 90 day plan, and advice while you execute, for owners facing their next big decision. Book a strategy call.",
       keywords: ["strategic consulting", "business strategy", "growth plan", "business advisor", "founder advisor", "Jotham Hall"],
     },
   },
@@ -291,11 +291,11 @@ export const services: Service[] = [
     ],
     closing: {
       headline: "Ready to connect the business?",
-      line: "Book a free 30 minute call, and we'll map where your systems break down.",
+      line: "On a free, 30 minute strategy call, we'll map where your systems break down.",
     },
     meta: {
       description:
-        "Connected tools, workflows, and documented processes, designed and built so your business runs without everything going through you. Book a free strategy call.",
+        "Connected tools, workflows, and documented processes, designed and built so your business runs without everything going through you. Book a strategy call.",
       keywords: ["systems architecture", "business systems", "operations design", "tech stack integration", "process documentation", "Jotham Hall"],
     },
   },
@@ -327,7 +327,7 @@ export const servicesIndex = {
   ] as ServiceFaq[],
   closing: {
     headline: "Not sure which one fits?",
-    line: "Book a free 30 minute call, and we'll pick your first fix.",
+    line: "On a free, 30 minute strategy call, we'll pick your first fix.",
   },
 };
 

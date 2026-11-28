@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     default: 'Jotham Hall | AI Systems Architect & TV Producer | VibeCoding Pioneer',
     template: '%s | Jotham Hall'
   },
-  description: 'Jotham Hall builds AI systems that grow businesses, drawing on 15 years as a TV producer with 50+ credits on Hallmark, Food Network, VH1, MTV, and NBC.',
+  description: 'Jotham Hall builds AI systems that grow businesses, drawing on 15 years producing network TV: 50+ shows on Hallmark, Food Network, NBC, USA Network, VH1, MTV, and BET.',
   generator: 'v0.app',
   keywords: [
     'Jotham Hall', 'Who is Jotham Hall', 'Jotham Hall entrepreneur', 'Jotham Hall founder', 'Jotham Hall Miami',
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
   category: 'Business Consulting',
   openGraph: {
     title: 'Jotham Hall | AI Systems Architect & TV Producer | VibeCoding Pioneer',
-    description: 'Television producer (50+ credits). AI systems architect. VibeCoding pioneer. Book a strategy call.',
+    description: 'Television producer: 15 years producing network TV, 50+ shows. AI systems architect. Book a strategy call.',
     type: 'profile',
     url: 'https://jothamhall.com',
     siteName: 'Jotham Hall',

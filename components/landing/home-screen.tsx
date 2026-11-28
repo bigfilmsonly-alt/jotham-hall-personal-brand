@@ -45,7 +45,7 @@ export function HomeScreen() {
 
         <div className="mt-7 w-full max-w-xl border-y border-[#3D3A35]/60 py-5 md:mt-10 md:py-6">
           <p className="text-[13px] uppercase tracking-[0.16em] text-[#FAF8F5] md:text-[14px]">
-            {PROOF.years}. {PROOF.shows}.
+            <span className="inline-block">{PROOF.years}.</span> <span className="inline-block">{PROOF.shows}.</span>
           </p>
           <p className="mx-auto mt-2 max-w-[20rem] text-balance text-[14px] leading-relaxed text-[#B8B0A8] md:max-w-none md:text-[15px]">
             {PROOF.networks.length} networks: {PROOF.networks.join(", ")}.

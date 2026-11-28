@@ -76,7 +76,11 @@ export function BrainAndPath() {
             One brain.
             <span className="block text-[#D4A853]">Every platform.</span>
           </h2>
-          <PlatformOrbit />
+          {/* Monochrome (Nov 28, 2026): the brand standard allows one gold and no
+              other accent, so the platform logos and the core turn to gray here. */}
+          <div className="grayscale opacity-90">
+            <PlatformOrbit />
+          </div>
           <p className="mt-7 md:mt-8 text-[15px] md:text-[17px] leading-relaxed text-[#B8B0A8] max-w-[320px] md:max-w-md mx-auto text-pretty md:text-balance">
             One post, everywhere. Written once, shaped for each platform, and published on schedule.
           </p>

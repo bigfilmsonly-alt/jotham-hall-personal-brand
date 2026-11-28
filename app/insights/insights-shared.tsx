@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import type { InsightSummary } from "@/lib/insights-data";
+import { CTA_LABEL } from "@/lib/brand";
 
 /*
   Shared by /insights and /insights/[slug]. The unprefixed classes are the
@@ -96,16 +97,15 @@ export function ClosingCTA({ onBook }: { onBook: () => void }) {
           Put These Ideas to Work
         </h2>
         <p className="text-[15px] md:text-[17px] leading-relaxed text-pretty text-[#B8B0A8] mb-7 md:mb-9 max-w-[300px] md:max-w-md mx-auto">
-          I build AI systems and apps for business owners, after 15 years producing TV. Book a free strategy call and
-          I will show you the first system worth building.
+          I build AI systems and apps for business owners, after 15 years producing network TV. Book a strategy call, free
+          and 30 minutes, and I will show you the first system worth building.
         </p>
         <button
           type="button"
           onClick={onBook}
           className="w-full py-3.5 bg-[#D4A853] text-[#0D0D0D] text-sm font-medium tracking-wide hover:bg-[#E8C97A] transition-colors flex items-center justify-center gap-2 pointer-coarse:active:scale-[0.97] md:w-fit md:min-w-[280px] md:px-10 md:mx-auto"
         >
-          Book a Strategy Call
-          <ArrowRight className="w-4 h-4" />
+          {CTA_LABEL}
         </button>
       </div>
     </section>

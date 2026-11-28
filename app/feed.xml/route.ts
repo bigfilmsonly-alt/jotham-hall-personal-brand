@@ -24,8 +24,8 @@ export async function GET() {
     <link>${baseUrl}</link>
     <description>Insights on AI automation, business systems, and entrepreneurship from Jotham Hall - Entrepreneur, AI Strategist, and Founder of Success Upgrade.</description>
     <language>en-us</language>
-    <managingEditor>contact@jothamhall.com (Jotham Hall)</managingEditor>
-    <webMaster>contact@jothamhall.com (Jotham Hall)</webMaster>
+    <managingEditor>successupgradeinbox@gmail.com (Jotham Hall)</managingEditor>
+    <webMaster>successupgradeinbox@gmail.com (Jotham Hall)</webMaster>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${baseUrl}/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
