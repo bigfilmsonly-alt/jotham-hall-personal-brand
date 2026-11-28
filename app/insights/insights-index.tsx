@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { CalendlyModal } from "@/components/calendly-modal";
+import { useBooking } from "@/components/booking-provider";
 import { FooterSection } from "@/components/landing/footer-section";
 import type { InsightSummary } from "@/lib/insights-data";
 import { SiteHeader } from "@/components/site-header";
@@ -21,15 +20,15 @@ interface Props {
 }
 
 export function InsightsIndex({ featured, articles }: Props) {
-  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
-  const openCalendly = () => setIsCalendlyOpen(true);
+  const { open: openBooking } = useBooking();
+  const openCalendly = () => openBooking();
 
   return (
     <>
       <main className="min-h-screen bg-[#0D0D0D]">
         <SiteHeader />
 
-        <header className="px-6 pt-28 pb-12 text-center">
+        <header className="px-6 pt-14 pb-12 text-center">
           <h1 className="font-display text-[2.25rem] leading-none tracking-[0.12em] uppercase text-[#FAF8F5]">
             Insights
           </h1>
@@ -79,9 +78,6 @@ export function InsightsIndex({ featured, articles }: Props) {
         <FooterSection />
       </main>
 
-      {/* Mounted only while open: every mounted CalendlyModal listens for
-          bookings, and the floating button already keeps one mounted. */}
-      {isCalendlyOpen && <CalendlyModal isOpen onClose={() => setIsCalendlyOpen(false)} />}
     </>
   );
 }

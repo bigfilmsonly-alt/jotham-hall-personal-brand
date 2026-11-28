@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { CalendlyModal } from "@/components/calendly-modal";
+import { useBooking } from "@/components/booking-provider";
 import { SiteHeader } from "@/components/site-header";
 import { FooterSection } from "@/components/landing/footer-section";
 import {
@@ -23,8 +22,8 @@ import { BrainAndPath } from "@/components/path/brain-and-path";
 // The job of this page: a visitor finds their problem in one glance and taps it, or books.
 
 export function ServicesIndex() {
-  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
-  const book = () => setIsCalendlyOpen(true);
+  const { open: openBooking } = useBooking();
+  const book = () => openBooking();
 
   return (
     <>
@@ -78,7 +77,6 @@ export function ServicesIndex() {
       </main>
 
       <FooterSection />
-      <CalendlyModal isOpen={isCalendlyOpen} onClose={() => setIsCalendlyOpen(false)} />
     </>
   );
 }

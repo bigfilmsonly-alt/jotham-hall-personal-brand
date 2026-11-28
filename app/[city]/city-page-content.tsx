@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { CalendlyModal } from "@/components/calendly-modal";
+import { useBooking } from "@/components/booking-provider";
 import { SiteHeader } from "@/components/site-header";
 import { FooterSection } from "@/components/landing/footer-section";
 import type { Faq, Offer, ProofVenture, Step } from "@/lib/city-data";
@@ -26,8 +25,8 @@ export interface CityPageCopy {
   page (the page's own "Not Ready for a Call?" signup repeated the footer's).
 */
 export function CityPageContent({ copy, ventures }: { copy: CityPageCopy; ventures: ProofVenture[] }) {
-  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
-  const openCalendly = () => setIsCalendlyOpen(true);
+  const { open: openBooking } = useBooking();
+  const openCalendly = () => openBooking();
 
   return (
     <>
@@ -49,7 +48,6 @@ export function CityPageContent({ copy, ventures }: { copy: CityPageCopy; ventur
         <FooterSection />
       </main>
 
-      <CalendlyModal isOpen={isCalendlyOpen} onClose={() => setIsCalendlyOpen(false)} />
     </>
   );
 }

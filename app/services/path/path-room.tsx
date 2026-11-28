@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { VentureEmbed } from "@/components/venture-embed";
-import { CalendlyModal } from "@/components/calendly-modal";
+import { useBooking } from "@/components/booking-provider";
 import { PathJoin, readPathUnlocked } from "@/components/path/path-join";
+import { CTA_LABEL } from "@/lib/brand";
 
 /*
   The Path, full screen inside jothamhall.com: the AI Army missions, the same
@@ -20,7 +21,7 @@ const PATH_SITE = "https://ai-army-website.vercel.app/missions";
 export function PathRoom() {
   // null until the browser has been read, so a joined visitor never sees the form flash.
   const [unlocked, setUnlocked] = useState<boolean | null>(null);
-  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
+  const { open: openBooking } = useBooking();
   useEffect(() => setUnlocked(readPathUnlocked()), []);
 
   if (unlocked === null) return <div className="fixed inset-0 bg-[#0D0D0D]" />;
@@ -45,10 +46,10 @@ export function PathRoom() {
           </Link>
           <button
             type="button"
-            onClick={() => setIsCalendlyOpen(true)}
+            onClick={() => openBooking()}
             className="inline-flex items-center min-h-[44px] px-2.5 text-[13px] font-semibold whitespace-nowrap text-[#D4A853] hover:text-[#E8C97A] transition-colors md:-mr-2.5"
           >
-            Book a Call
+            {CTA_LABEL}
           </button>
         </div>
       </div>
@@ -57,7 +58,6 @@ export function PathRoom() {
           <PathJoin onUnlock={() => setUnlocked(true)} />
         </div>
       </div>
-      <CalendlyModal isOpen={isCalendlyOpen} onClose={() => setIsCalendlyOpen(false)} />
     </div>
   );
 }

@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { CalendlyModal } from "@/components/calendly-modal";
+import { useBooking } from "@/components/booking-provider";
+import { CTA_LABEL } from "@/lib/brand";
 
 /*
   A venture's own site, full screen inside jothamhall.com, so a visitor who taps
@@ -41,14 +42,15 @@ export function VentureEmbed({
   // The default way back: the venture's page, or the Services page for the Path.
   backHref: string;
   backLabel: string;
-  // False when the guest's own headers refuse to be framed here (lib/frame-check.ts):
-  // the viewer then offers the site in its own tab instead of showing a blank frame.
+  // False when the guest refuses to be framed here: the viewer then offers the
+  // site in its own tab instead of showing a blank frame. Only the Path room
+  // (/services/path) uses this frame now; ventures open their own sites.
   framable?: boolean;
 }) {
   const [src, setSrc] = useState<string>();
   const [loaded, setLoaded] = useState(false);
   const [back, setBack] = useState({ href: backHref, label: backLabel });
-  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
+  const { open: openBooking } = useBooking();
 
   /*
     The frame's address is set only once this page is running. A guest that
@@ -106,10 +108,10 @@ export function VentureEmbed({
           </Link>
           <button
             type="button"
-            onClick={() => setIsCalendlyOpen(true)}
+            onClick={() => openBooking()}
             className="inline-flex items-center min-h-[44px] px-2.5 text-[13px] font-semibold whitespace-nowrap text-[#D4A853] hover:text-[#E8C97A] transition-colors md:-mr-2.5"
           >
-            Book a Call
+            {CTA_LABEL}
           </button>
         </div>
       </div>
@@ -171,7 +173,6 @@ export function VentureEmbed({
         />
       )}
 
-      <CalendlyModal isOpen={isCalendlyOpen} onClose={() => setIsCalendlyOpen(false)} />
     </div>
   );
 }

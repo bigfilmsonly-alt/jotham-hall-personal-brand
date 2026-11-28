@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Check, Mail, MessageSquare, Phone, Tv } from "lucide-react";
-import { CalendlyModal } from "@/components/calendly-modal";
+import { useBooking } from "@/components/booking-provider";
 import { SiteHeader } from "@/components/site-header";
 import { FooterSection } from "@/components/landing/footer-section";
 import { getVenture } from "@/lib/ventures";
@@ -69,7 +69,7 @@ export function ServiceHero({
   onBook: () => void;
 }) {
   return (
-    <header className="px-6 pt-28 pb-12 md:px-10 md:pt-32 md:pb-20 text-center">
+    <header className="px-6 pt-8 pb-12 md:px-10 md:pt-10 md:pb-20 text-center">
       <div className="mx-auto max-w-3xl">
         <p className="text-[11px] md:text-xs tracking-[0.15em] uppercase text-[#D4A853] mb-4 md:mb-6">{label}</p>
         <h1 className="font-display text-[1.75rem] md:text-5xl lg:text-6xl leading-[1.25] md:leading-[1.15] tracking-[0.12em] uppercase text-balance text-[#FAF8F5] lg:-mx-16">
@@ -381,8 +381,8 @@ function OtherServices({ current }: { current: ServiceSlug }) {
 }
 
 export function ServicePageTemplate({ service }: { service: Service }) {
-  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
-  const book = () => setIsCalendlyOpen(true);
+  const { open: openBooking } = useBooking();
+  const book = () => openBooking();
 
   return (
     <>
@@ -413,7 +413,6 @@ export function ServicePageTemplate({ service }: { service: Service }) {
       </main>
 
       <FooterSection />
-      <CalendlyModal isOpen={isCalendlyOpen} onClose={() => setIsCalendlyOpen(false)} />
     </>
   );
 }

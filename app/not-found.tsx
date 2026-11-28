@@ -19,7 +19,7 @@ export default function NotFound() {
     <>
       <DocumentTitle title="Page Not Found | Jotham Hall" />
       <SiteHeader />
-      <main className="min-h-screen bg-[#0D0D0D] px-6 pt-28 pb-36 text-center md:px-10 md:pt-40">
+      <main className="min-h-[60svh] bg-[#0D0D0D] px-6 pt-14 pb-20 text-center md:px-10 md:pt-24">
         <p className="text-xs tracking-[0.15em] uppercase text-[#D4A853]">404</p>
         <h1 className="mt-4 font-display text-[2.25rem] leading-tight tracking-[0.12em] uppercase text-balance text-[#FAF8F5] md:mt-6 md:text-5xl lg:text-6xl">
           Page Not Found

@@ -1,27 +1,24 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight } from "lucide-react";
-import { CalendlyModal } from "@/components/calendly-modal";
+import { useBooking } from "@/components/booking-provider";
+import { BTN_COMPACT, BTN_PRIMARY, CTA_LABEL } from "@/lib/brand";
 
 /*
-  The site's primary action as one self contained button: "Book a Strategy
-  Call" in gold, opening the booking calendar on the page. For server
-  rendered pages that have no state of their own to hold the modal.
+  The site's one action, "Book a strategy call", in gold. It opens the single
+  booking calendar hosted by BookingProvider in the root layout.
+  `size="compact"` is the top navigation's version.
 */
-export function BookCallButton({ className = "" }: { className?: string }) {
-  const [isOpen, setIsOpen] = useState(false);
+export function BookCallButton({
+  className = "",
+  size = "primary",
+}: {
+  className?: string;
+  size?: "primary" | "compact";
+}) {
+  const { open } = useBooking();
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => setIsOpen(true)}
-        className={`flex w-full items-center justify-center gap-2 bg-[#D4A853] py-3.5 text-sm font-medium tracking-wide text-[#0D0D0D] transition-colors hover:bg-[#E8C97A] pointer-coarse:active:scale-[0.97] ${className}`}
-      >
-        Book a Strategy Call
-        <ArrowRight aria-hidden="true" className="h-4 w-4" />
-      </button>
-      <CalendlyModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
-    </>
+    <button type="button" onClick={open} className={`${size === "compact" ? BTN_COMPACT : BTN_PRIMARY} ${className}`}>
+      {CTA_LABEL}
+    </button>
   );
 }

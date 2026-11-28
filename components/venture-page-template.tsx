@@ -1,10 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { ContactModal } from "@/components/landing/contact-modal";
+import { ArrowUpRight } from "lucide-react";
+import { BookCallButton } from "@/components/book-call-button";
 import { FooterSection } from "@/components/landing/footer-section";
 import { SiteHeader } from "@/components/site-header";
 import type { Venture } from "@/lib/ventures";
@@ -24,7 +22,6 @@ import type { Venture } from "@/lib/ventures";
 */
 
 export function VenturePageTemplate({ venture }: { venture: Venture }) {
-  const [isContactOpen, setIsContactOpen] = useState(false);
   const extraLinks = venture.links ?? [];
   // Every venture has a screenshot; without one the hero simply stays centered,
   // and so does everything below it.
@@ -39,10 +36,10 @@ export function VenturePageTemplate({ venture }: { venture: Venture }) {
       <main className="min-h-screen bg-background pb-16 md:pb-20">
         {/*
           From lg, two columns on the top bar's own max-w-6xl row, so the copy
-          starts under the back link and the phone ends under Book a Call.
+          starts under the back link and the phone ends under the booking button.
         */}
         <header
-          className={`px-6 pt-28 pb-12 text-center md:px-10 md:pt-32 md:pb-20 ${hasPhone ? "lg:mx-auto lg:max-w-6xl" : ""}`}
+          className={`px-6 pt-8 pb-12 text-center md:px-10 md:pt-10 md:pb-20 ${hasPhone ? "lg:mx-auto lg:max-w-6xl" : ""}`}
         >
           <div
             className={`md:mx-auto md:max-w-3xl ${
@@ -72,9 +69,10 @@ export function VenturePageTemplate({ venture }: { venture: Venture }) {
                 )}
               </div>
               {/*
-                The site opens inside jothamhall.com; only unframeable links (App
-                Store) leave. From md: a lone Visit button is at least 280 wide and
-                as wide as its label, and a pair stays two equal buttons.
+                Visit opens the venture's own site in a new tab (Jo's spec, Nov 28,
+                2026: no more framing other sites here). From md: a lone Visit
+                button is at least 280 wide and as wide as its label, and a pair
+                stays two equal buttons.
               */}
               <div
                 className={`grid gap-2.5 mt-8 md:mt-10 ${
@@ -83,13 +81,15 @@ export function VenturePageTemplate({ venture }: { venture: Venture }) {
                     : `grid-cols-1 md:grid-cols-[minmax(280px,max-content)] md:justify-center ${hasPhone ? "lg:justify-start" : ""}`
                 }`}
               >
-                <Link
-                  href={`/ventures/${venture.slug}/site`}
+                <a
+                  href={venture.site}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="py-3.5 px-3 text-sm font-medium tracking-wide flex items-center justify-center gap-2 bg-[#D4A853] text-[#0D0D0D] hover:bg-[#E8C97A] transition-colors pointer-coarse:active:scale-[0.97] md:px-10"
                 >
                   {venture.visitLabel}
-                  <ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0" />
-                </Link>
+                  <ArrowUpRight aria-hidden="true" className="w-4 h-4 shrink-0" />
+                </a>
                 {extraLinks.map((link) => (
                   <a
                     key={link.href}
@@ -171,22 +171,15 @@ export function VenturePageTemplate({ venture }: { venture: Venture }) {
               <p className="text-[15px] text-[#B8B0A8] leading-relaxed text-balance mb-7 max-w-[280px] mx-auto md:text-[17px] md:max-w-md md:mb-10">
                 I am always open to partnerships, investment, and collaboration.
               </p>
-              <button
-                type="button"
-                onClick={() => setIsContactOpen(true)}
-                className="w-full py-3.5 bg-[#D4A853] text-[#0D0D0D] text-sm font-medium tracking-wide hover:bg-[#E8C97A] transition-colors flex items-center justify-center gap-2 pointer-coarse:active:scale-[0.97] md:mx-auto md:w-auto md:min-w-[280px] md:px-10"
-              >
-                Get in Touch
-                <ArrowRight aria-hidden="true" className="w-4 h-4" />
-              </button>
+              <div className="flex justify-center">
+                <BookCallButton />
+              </div>
             </section>
           </div>
         </div>
       </main>
 
       <FooterSection />
-
-      <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
     </>
   );
 }

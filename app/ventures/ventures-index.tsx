@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { ContactModal } from "@/components/landing/contact-modal";
+import { ArrowUpRight } from "lucide-react";
+import { BookCallButton } from "@/components/book-call-button";
 import { FooterSection } from "@/components/landing/footer-section";
 import { SiteHeader } from "@/components/site-header";
 import { ventures, type Venture } from "@/lib/ventures";
@@ -35,11 +34,13 @@ const sectionLabel =
   "flex items-center gap-3 text-[11px] tracking-[0.15em] uppercase text-[#8A837B] mb-4 md:text-xs md:mb-6";
 
 /*
-  One card for every venture, so the whole tab reads as a gallery. The top of
-  the card, copy and phone screenshot together, is one link to the venture's
-  page; below it About opens the same page and Visit opens the live site inside
-  jothamhall.com, with the viewer's back link returning here. Hover only
-  changes color (card border, name, screenshot border): nothing moves.
+  One card for every venture, so the whole tab reads as a gallery. A featured
+  card's top (copy and phone screenshot together) is one link to the venture's
+  page; below it About opens the same page and Visit opens the venture's own
+  site in a new tab. A More Ventures card links straight out to the venture's
+  site, top and bottom (Jo's spec, Nov 28, 2026: no framing of other sites,
+  the twelve more ventures link out directly). Hover only changes color (card
+  border, name, screenshot border): nothing moves.
 
   In a grid row every card takes the row's height, so the status chips and the
   About and Visit row line up across it. Where the text column is narrow (two
@@ -47,12 +48,10 @@ const sectionLabel =
   holds two lines, so the taglines start on one line too.
 */
 function VentureCard({ venture }: { venture: Venture }) {
-  return (
-    <li className="bg-[#1A1A1A] border border-[#3D3A35] transition-colors hover:border-[#D4A853]/40 md:flex md:flex-col">
-      <Link
-        href={`/ventures/${venture.slug}`}
-        className="group flex gap-4 p-5 pointer-coarse:active:opacity-80 md:flex-1"
-      >
+  const direct = !venture.featured;
+  const topClass = "group flex gap-4 p-5 pointer-coarse:active:opacity-80 md:flex-1";
+  const top = (
+    <>
         <div className="min-w-0 flex-1 flex flex-col">
           <p className="text-xs tracking-[0.12em] uppercase text-[#D4A853]/80 mb-2">{venture.category}</p>
           <h3 className="font-display text-[1.05rem] leading-snug tracking-[0.12em] uppercase text-balance text-[#FAF8F5] transition-colors group-hover:text-[#D4A853] md:min-h-[2lh] md:text-lg lg:min-h-0 xl:min-h-[2lh]">
@@ -76,24 +75,45 @@ function VentureCard({ venture }: { venture: Venture }) {
             />
           </div>
         )}
-      </Link>
-      <div className="grid grid-cols-2 border-t border-[#3D3A35]/60">
-        <Link
-          href={`/ventures/${venture.slug}`}
-          aria-label={`About ${venture.name}`}
-          className="min-h-[44px] flex items-center justify-center border-r border-[#3D3A35]/60 text-[13px] tracking-[0.12em] uppercase text-[#8A837B] transition-colors hover:text-[#FAF8F5] md:min-h-[48px]"
-        >
-          About
+    </>
+  );
+  const visit = (
+    <a
+      href={venture.site}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Visit ${venture.name} (opens in a new tab)`}
+      className="min-h-[44px] flex items-center justify-center gap-1.5 text-[13px] font-medium tracking-[0.12em] uppercase text-[#D4A853] transition-colors hover:text-[#E8C97A] md:min-h-[48px]"
+    >
+      Visit
+      <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5" />
+    </a>
+  );
+  return (
+    <li className="bg-[#1A1A1A] border border-[#3D3A35] transition-colors hover:border-[#D4A853]/40 md:flex md:flex-col">
+      {direct ? (
+        <a href={venture.site} target="_blank" rel="noopener noreferrer" className={topClass}>
+          {top}
+        </a>
+      ) : (
+        <Link href={`/ventures/${venture.slug}`} className={topClass}>
+          {top}
         </Link>
-        <Link
-          href={`/ventures/${venture.slug}/site?from=/ventures`}
-          aria-label={`Visit ${venture.name}`}
-          className="min-h-[44px] flex items-center justify-center gap-1.5 text-[13px] font-medium tracking-[0.12em] uppercase text-[#D4A853] transition-colors hover:text-[#E8C97A] md:min-h-[48px]"
-        >
-          Visit
-          <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
-        </Link>
-      </div>
+      )}
+      {direct ? (
+        <div className="border-t border-[#3D3A35]/60">{visit}</div>
+      ) : (
+        <div className="grid grid-cols-2 border-t border-[#3D3A35]/60">
+          <Link
+            href={`/ventures/${venture.slug}`}
+            aria-label={`About ${venture.name}`}
+            className="min-h-[44px] flex items-center justify-center border-r border-[#3D3A35]/60 text-[13px] tracking-[0.12em] uppercase text-[#8A837B] transition-colors hover:text-[#FAF8F5] md:min-h-[48px]"
+          >
+            About
+          </Link>
+          {visit}
+        </div>
+      )}
     </li>
   );
 }
@@ -115,20 +135,16 @@ function VentureSection({ title, members }: { title: string; members: Venture[] 
 }
 
 export function VenturesIndex() {
-  const [isContactOpen, setIsContactOpen] = useState(false);
-
   return (
     <>
       <SiteHeader />
 
       <main className="min-h-screen bg-background pb-16 md:pb-20">
         {/*
-          The approved spacing (pt-28, and pt-32 pb-20 from md) holds on screens
-          as tall as 390x844 or 1440x900. On shorter ones (375x667, 1280x720,
-          1366x657) the padding gives way, so the first venture card shows in
-          full above the tab bar on first load.
+          The top padding gives way on short screens (375x667, 1280x720,
+          1366x657), so the first venture card shows in full on first load.
         */}
-        <header className="px-6 pt-[clamp(5rem,calc(100svh_-_36.5rem),7rem)] pb-12 text-center md:px-10 md:pt-[clamp(6rem,calc(100svh_-_39rem),8rem)] md:pb-[clamp(2rem,calc(100svh_-_41.75rem),5rem)]">
+        <header className="px-6 pt-[clamp(1.5rem,calc(100svh_-_40rem),3.5rem)] pb-12 text-center md:px-10 md:pt-[clamp(2rem,calc(100svh_-_43rem),4rem)] md:pb-[clamp(2rem,calc(100svh_-_41.75rem),5rem)]">
           <div className="md:mx-auto md:max-w-3xl">
             <p className="text-[11px] tracking-[0.15em] uppercase text-[#D4A853] mb-4 md:text-xs md:mb-6">The Portfolio</p>
             <h1 className="font-display text-4xl tracking-[0.12em] uppercase text-balance mb-5 md:text-5xl md:mb-7 lg:text-6xl">Ventures</h1>
@@ -171,21 +187,14 @@ export function VenturesIndex() {
             <p className="text-[15px] text-[#B8B0A8] leading-relaxed text-balance mb-7 max-w-[280px] mx-auto md:text-[17px] md:max-w-md md:mb-10">
               I am always open to partnerships, investment, and collaboration.
             </p>
-            <button
-              type="button"
-              onClick={() => setIsContactOpen(true)}
-              className="w-full py-3.5 bg-[#D4A853] text-[#0D0D0D] text-sm font-medium tracking-wide hover:bg-[#E8C97A] transition-colors flex items-center justify-center gap-2 pointer-coarse:active:scale-[0.97] md:mx-auto md:w-auto md:min-w-[280px] md:px-10"
-            >
-              Get in Touch
-              <ArrowRight aria-hidden="true" className="w-4 h-4" />
-            </button>
+            <div className="flex justify-center">
+              <BookCallButton />
+            </div>
           </section>
         </div>
       </main>
 
       <FooterSection />
-
-      <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
     </>
   );
 }

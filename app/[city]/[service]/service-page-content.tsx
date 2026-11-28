@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { CalendlyModal } from "@/components/calendly-modal";
+import { useBooking } from "@/components/booking-provider";
 import { SiteHeader } from "@/components/site-header";
 import { FooterSection } from "@/components/landing/footer-section";
 import type { Faq, ProofVenture, Step } from "@/lib/city-data";
@@ -32,8 +31,8 @@ export function ServicePageContent({
   copy: ServicePageCopy;
   ventures: ProofVenture[];
 }) {
-  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
-  const openCalendly = () => setIsCalendlyOpen(true);
+  const { open: openBooking } = useBooking();
+  const openCalendly = () => openBooking();
 
   return (
     <>
@@ -53,7 +52,6 @@ export function ServicePageContent({
         <FooterSection />
       </main>
 
-      <CalendlyModal isOpen={isCalendlyOpen} onClose={() => setIsCalendlyOpen(false)} />
     </>
   );
 }

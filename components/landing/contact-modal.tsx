@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { X, ArrowRight, ArrowLeft, Check, Send, Phone, MessageSquare, Mail } from "lucide-react";
 import { saveRecord } from "@/lib/supabase";
 import { trackEvent } from "@/lib/tracking";
+import { CONTACT, CTA_LABEL } from "@/lib/brand";
 
 /*
   The contact application, in two places, one set of questions:
@@ -18,14 +19,6 @@ import { trackEvent } from "@/lib/tracking";
   reply keep working. Only the order, wording and layout of the questions are
   free to change. Where a saved value reads badly ("$0 - $50K"), `label`
   changes what the visitor sees and the value is saved untouched.
-
-  Two sets of questions (`variant` on ContactModal):
-    business  the full application, the default for every caller
-    speaking  the Speaking page's inquiry: the service is preset to
-              "Speaking or Podcast", so that question is not asked, and the
-              bottleneck, revenue and budget questions are skipped. Those
-              fields arrive empty; the record and the notification keep the
-              same fields and the same submit path.
 
   Choices: on a touch screen a tap answers and moves on. On a desktop
   (pointer: fine) a click only selects, and Continue moves on, so a stray
@@ -44,12 +37,12 @@ function sanitize(str: string | null): string | null {
   return str.replace(/[<>]/g, "").trim().slice(0, 500);
 }
 
-export type ContactVariant = "business" | "speaking";
+// One set of questions since the Speaking page came down (Nov 28, 2026).
+export type ContactVariant = "business";
 
 interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
-  /** "speaking" for the Speaking page's inquiry; every other caller keeps the default, "business". */
   variant?: ContactVariant;
 }
 
@@ -127,10 +120,11 @@ const QUESTIONS: Step[] = [
     field: "service",
     title: "What can I help with?",
     hint: "Pick the closest fit.",
-    // "Speaking or Podcast" is new (the Speaking page opens this form). service is
-    // free text everywhere it goes: a text column with no check (successupgrade.ai
-    // writes its own values into it), the notify email, and never GoHighLevel.
-    options: choices("AI Automation", "Revenue Systems", "Brand Strategy", "Fractional COO", "VibeCoding", "Video Production", "Full Business Overhaul", "Speaking or Podcast", "Not sure yet"),
+    // The four services, Mentorship, and Not sure yet (Jo's spec, Nov 28, 2026).
+    // service is free text everywhere it goes: a text column with no check
+    // (successupgrade.ai writes its own values into it), the notify email, and
+    // never GoHighLevel. Six: two even rows of three where they sit three across.
+    options: choices("AI Automation", "Revenue Systems", "Strategic Consulting", "Systems Architecture", "Mentorship", "Not sure yet"),
   },
   {
     id: "bottleneck",
@@ -185,27 +179,6 @@ const QUESTIONS: Step[] = [
   SOURCE_STEP,
 ];
 
-/*
-  The Speaking page's inquiry: the event first, then where to reply. The
-  event's name, site and handle go in the same company, website and social
-  fields the business questions use.
-*/
-const SPEAKING_QUESTIONS: Step[] = [
-  {
-    id: "event",
-    kind: "fields",
-    title: "Which event or show?",
-    hint: "All optional. It lets me look before I reply.",
-    fields: [
-      { field: "company", label: "Event or show", placeholder: "Name of the event or show", type: "text", autoComplete: "organization" },
-      { field: "website", label: "Website", placeholder: "yourevent.com", type: "text", autoComplete: "url", inputMode: "url", autoCapitalize: "none" },
-      { field: "social", label: "Main social handle", placeholder: "@yourevent", type: "text", autoComplete: "off", autoCapitalize: "none", hint: "Instagram, X, LinkedIn, or TikTok." },
-    ],
-  },
-  CONTACT_STEP,
-  SOURCE_STEP,
-];
-
 const COUNT_WORDS = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
 
 /* What changes between the two versions; everything else is shared. */
@@ -231,15 +204,6 @@ const VARIANTS: Record<ContactVariant, VariantSpec> = {
     reassurance: "Free consultation. No obligation.",
     thanks: "I read every answer myself and reply within 24 hours on business days. If I am not the right person to help, I will tell you that too.",
   },
-  speaking: {
-    questions: SPEAKING_QUESTIONS,
-    preset: { service: "Speaking or Podcast" },
-    dialogLabel: "Invite Jotham Hall to speak",
-    kicker: "Speaking",
-    heading: "Tell me about your event",
-    reassurance: "",
-    thanks: "I read every inquiry myself and reply within 24 hours on business days.",
-  },
 };
 
 const INTRO: Step = { id: "intro", kind: "intro" };
@@ -260,7 +224,7 @@ const PRIMARY =
 const DIRECT = [
   { icon: Phone, label: "Call", value: "(510) 680-9100", href: "tel:+15106809100" },
   { icon: MessageSquare, label: "Text", value: "(510) 693-4083", href: "sms:+15106934083" },
-  { icon: Mail, label: "Email", value: "bigfilmsonly@gmail.com", href: "mailto:bigfilmsonly@gmail.com" },
+  { icon: Mail, label: "Email", value: CONTACT.email, href: CONTACT.emailHref },
 ];
 
 /**
@@ -590,8 +554,7 @@ function ContactFlow({
           <div className={`mt-8 ${buttonWrap}`}>
             <p className="text-[13px] text-[#8A837B] mb-3 md:text-sm">Want to talk sooner?</p>
             <button type="button" onClick={onBook} className={PRIMARY}>
-              Book a Strategy Call
-              <ArrowRight className="w-4 h-4" />
+              {CTA_LABEL}
             </button>
           </div>
         )}
@@ -731,17 +694,7 @@ function ContactFlow({
       </form>
     );
   } else if (current.kind === "review") {
-    const rows: [string, string][] =
-      variant === "speaking"
-        ? [
-            ["Name", form.name],
-            ["Email", form.email],
-            ["Phone", form.phone],
-            ["Inquiry", form.service],
-            ["Event or show", form.company],
-            ["Website", form.website],
-          ]
-        : [
+    const rows: [string, string][] = [
             ["Name", form.name],
             ["Email", form.email],
             ["Phone", form.phone],
@@ -776,8 +729,8 @@ function ContactFlow({
           {status === "error" && (
             <p role="alert" className="mt-4 text-[14px] leading-relaxed text-[#E8C97A] text-center md:text-[15px]">
               That did not go through. Please try again, or email me at{" "}
-              <a href="mailto:bigfilmsonly@gmail.com" className="underline underline-offset-2">
-                bigfilmsonly@gmail.com
+              <a href={CONTACT.emailHref} className="underline underline-offset-2">
+                {CONTACT.email}
               </a>
               .
             </p>

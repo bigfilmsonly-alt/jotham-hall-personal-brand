@@ -83,6 +83,11 @@ const nextConfig = { async redirects() { return [
       { source: "/services/executive-advisory", destination: "/services", permanent: true },
       { source: "/services/fractional-coo", destination: "/services", permanent: true },
       { source: "/services/personal-branding", destination: "/services", permanent: true },
-      { source: "/services/speaking", destination: "/services", permanent: true }
+      { source: "/services/speaking", destination: "/services", permanent: true },
+      // Nov 28, 2026: the Speaking page came down (Jo's decision); old links land on Contact.
+      { source: "/speaking", destination: "/contact", permanent: true },
+      // Nov 28, 2026: venture sites are no longer framed inside this site. The old
+      // in site viewer URLs land on the venture's page, whose Visit link opens the real site.
+      { source: "/ventures/:slug/site", destination: "/ventures/:slug", permanent: true }
 ]; }, images: { unoptimized: true } };
 export default nextConfig;

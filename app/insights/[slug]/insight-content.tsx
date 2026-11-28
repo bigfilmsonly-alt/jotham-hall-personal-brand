@@ -1,9 +1,9 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { Fragment } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { CalendlyModal } from "@/components/calendly-modal";
+import { useBooking } from "@/components/booking-provider";
 import { FooterSection } from "@/components/landing/footer-section";
 import { SiteHeader } from "@/components/site-header";
 import type { InlineSegment, InsightBlock, InsightSummary } from "@/lib/insights-data";
@@ -130,8 +130,8 @@ function Block({ block, isLede }: { block: InsightBlock; isLede: boolean }) {
 }
 
 export function InsightContent({ title, category, readTime, publishedAt, dateLabel, blocks, related, showIndexLink }: Props) {
-  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
-  const openCalendly = () => setIsCalendlyOpen(true);
+  const { open: openBooking } = useBooking();
+  const openCalendly = () => openBooking();
 
   return (
     <>
@@ -139,7 +139,7 @@ export function InsightContent({ title, category, readTime, publishedAt, dateLab
 
       <main className="min-h-screen bg-[#0D0D0D]">
         <article>
-          <header className="px-6 pt-28 pb-10 md:px-10 md:pt-32 md:pb-14 text-center">
+          <header className="px-6 pt-14 pb-10 md:px-10 md:pt-16 md:pb-14 text-center">
             <div className="mx-auto max-w-3xl md:max-w-4xl lg:max-w-5xl">
               <p className="text-[13px] md:text-sm tracking-[0.15em] uppercase text-[#D4A853]">{category}</p>
               {/* A sentence long title, so one step below the page title size
@@ -203,7 +203,6 @@ export function InsightContent({ title, category, readTime, publishedAt, dateLab
       </main>
 
       {/* For the closing card's button; the top bar keeps its own. Mounted only while open. */}
-      {isCalendlyOpen && <CalendlyModal isOpen onClose={() => setIsCalendlyOpen(false)} />}
     </>
   );
 }

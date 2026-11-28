@@ -1,13 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Mail, MessageSquare, Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { FooterSection } from "@/components/landing/footer-section";
-import { CalendlyModal } from "@/components/calendly-modal";
+import { useBooking } from "@/components/booking-provider";
 import { SiteHeader } from "@/components/site-header";
 import { ventures } from "@/lib/ventures";
+import { BTN_PRIMARY, CTA_LABEL, CTA_NOTE, PROOF } from "@/lib/brand";
 
 /*
   The phone design is the base: every unprefixed class is the approved layout
@@ -25,18 +25,12 @@ import { ventures } from "@/lib/ventures";
 
 const featured = ventures.filter((venture) => venture.featured);
 
-const stats = [
-  { value: "50+", label: "TV Credits" },
-  { value: "15", label: "Years in TV" },
-  { value: "7", label: "Networks" },
-];
-
-const networks = ["Hallmark", "Food Network", "NBC", "USA Network", "VH1", "MTV", "BET"];
+const networks = PROOF.networks;
 
 const steps = [
   {
-    title: "Book a Strategy Call",
-    body: "Pick a time that works for you. The call is free.",
+    title: CTA_LABEL,
+    body: "Pick a time that works for you. The call is free and takes 30 minutes.",
   },
   {
     title: "Get a Clear Plan",
@@ -67,74 +61,25 @@ const faqs = [
   },
 ];
 
-const contacts = [
-  { label: "Call", detail: "(510) 680-9100", href: "tel:+15106809100", icon: Phone },
-  { label: "Text", detail: "(510) 693-4083", href: "sms:+15106934083", icon: MessageSquare },
-  { label: "Email", detail: "bigfilmsonly@gmail.com", href: "mailto:bigfilmsonly@gmail.com", icon: Mail },
-];
-
 const label = "text-[11px] tracking-[0.15em] uppercase text-[#D4A853] md:text-xs";
 const heading =
   "font-display text-[1.375rem] leading-snug tracking-[0.12em] uppercase text-balance text-[#FAF8F5] md:text-3xl";
 // Every section: phone padding, then the shared desktop padding and rhythm.
 const section = "px-6 py-14 border-t border-[#3D3A35]/60 text-center md:px-10 md:py-20";
-const primaryButton =
-  "w-full py-3.5 bg-[#D4A853] text-[#0D0D0D] text-sm font-medium tracking-wide hover:bg-[#E8C97A] transition-colors flex items-center justify-center gap-2 pointer-coarse:active:scale-[0.97]";
-
-// The secondary action: opens direct call, text and email links in place.
-// The numbers stay visible because tel: and sms: do nothing on most desktops.
-// From md up the wrapper is display: contents, so the button and the list join
-// the hero's two column grid: the button sits beside "Book a Strategy Call" and
-// the list opens below both, across the full row.
-function ContactOptions() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <div className="md:contents">
-      <button
-        type="button"
-        onClick={() => setIsOpen((open) => !open)}
-        aria-expanded={isOpen}
-        className="w-full py-3.5 border border-[#3D3A35] text-sm font-medium tracking-wide text-[#B8B0A8] hover:border-[#D4A853]/40 hover:text-[#FAF8F5] transition-colors flex items-center justify-center gap-2 pointer-coarse:active:scale-[0.97]"
-      >
-        <Phone className="w-3.5 h-3.5" />
-        Call, Text, or Email
-      </button>
-      {isOpen && (
-        <ul className="mt-2 space-y-2 animate-in fade-in duration-200 md:col-span-2 md:mt-0">
-          {contacts.map(({ label: name, detail, href, icon: Icon }) => (
-            <li key={name}>
-              <a
-                href={href}
-                className="flex items-center justify-center gap-2.5 py-3 border border-[#3D3A35]/60 text-sm text-[#B8B0A8] hover:border-[#D4A853]/40 hover:text-[#FAF8F5] transition-colors pointer-coarse:active:scale-[0.98]"
-              >
-                <Icon className="w-4 h-4 text-[#D4A853]" />
-                {name} {detail}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
 
 export default function AboutPage() {
-  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
-  const openCalendly = () => setIsCalendlyOpen(true);
+  const { open: openBooking } = useBooking();
+  const openCalendly = () => openBooking();
 
   return (
     <>
       <SiteHeader />
       <main className="min-h-screen bg-[#0D0D0D] text-[#FAF8F5]">
-        {/* Hero: who Jo is, in one sentence, and the call. It starts below the
-            fixed top bar (56px, 64px from md). The top padding, the portrait and
-            the desktop gaps scale with the screen's height (svh: the height with
-            the browser's bars showing), so on a short screen (375x667, a laptop
-            at 1366x657) "Book a Strategy Call" still clears the tab bar on first
-            load, and a tall one gets the full size: pt-28 and 136px on a
-            390x844 phone, pt-32 and 176px on a 1080px desktop. */}
-        <header className="px-6 pt-[clamp(5.5rem,14svh,7rem)] pb-14 text-center animate-in fade-in duration-700 motion-reduce:animate-none md:px-10 md:pt-[clamp(5rem,12svh,8rem)] md:pb-20">
+        {/* Hero: who Jo is, in one sentence, and the call. It starts right under
+            the sticky top navigation; the top padding and the portrait scale
+            with the screen height (svh), so a short screen still shows the
+            call on first load. */}
+        <header className="px-6 pt-[clamp(2rem,7svh,3.5rem)] pb-14 text-center animate-in fade-in duration-700 motion-reduce:animate-none md:px-10 md:pt-[clamp(2.5rem,7svh,4.5rem)] md:pb-20">
           <div className="mx-auto w-fit rounded-full border border-[#D4A853]/35 p-1.5 md:p-2">
             <Image
               src="/jotham-hall-headshot-480.jpg"
@@ -157,13 +102,12 @@ export default function AboutPage() {
             I spent 15 years producing network television. Now I build AI systems and apps so your business runs
             without you in every seat.
           </p>
-          {/* Stacked on the phone; from md up two equal buttons side by side. */}
-          <div className="mt-8 space-y-2.5 md:mx-auto md:mt-[clamp(1.75rem,5svh,2.5rem)] md:grid md:max-w-xl md:grid-cols-2 md:gap-x-3 md:gap-y-2 md:space-y-0">
-            <button type="button" onClick={openCalendly} className={primaryButton}>
-              Book a Strategy Call
-              <ArrowRight className="w-4 h-4" />
+          {/* One action. Call, text and email are in the footer. */}
+          <div className="mt-8 flex flex-col items-center md:mt-[clamp(1.75rem,5svh,2.5rem)]">
+            <button type="button" onClick={openCalendly} className={BTN_PRIMARY}>
+              {CTA_LABEL}
             </button>
-            <ContactOptions />
+            <p className="mt-3 text-[11px] uppercase tracking-[0.2em] text-[#8A837B]">{CTA_NOTE}</p>
           </div>
         </header>
 
@@ -171,14 +115,10 @@ export default function AboutPage() {
         <section className={section}>
           <p className={label}>Television</p>
           <h2 className={`mt-4 ${heading}`}>Fifteen Years Behind the Camera</h2>
-          <dl className="mt-8 grid grid-cols-3 border-y border-[#3D3A35]/60 divide-x divide-[#3D3A35]/60 md:mx-auto md:mt-12 md:max-w-3xl">
-            {stats.map((stat) => (
-              <div key={stat.label} className="py-6 flex flex-col-reverse items-center gap-2 md:py-10 md:gap-3">
-                <dt className="text-xs tracking-[0.12em] uppercase text-[#8A837B]">{stat.label}</dt>
-                <dd className="font-display text-[1.75rem] leading-none text-[#FAF8F5] md:text-5xl">{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
+          {/* The proof line, the only numbers on the site (lib/brand.ts). */}
+          <p className="mx-auto mt-8 max-w-3xl border-y border-[#3D3A35]/60 py-6 font-display text-[15px] uppercase leading-relaxed tracking-[0.14em] text-[#FAF8F5] text-balance md:mt-12 md:py-9 md:text-xl">
+            {PROOF.years}. {PROOF.shows}. {PROOF.networks.length} networks.
+          </p>
           {/* From md up the first sentence holds its own line, so no line ends on
               a lone "I". The span is inline on the phone. */}
           <p className="mt-8 max-w-[340px] mx-auto text-base leading-relaxed text-[#B8B0A8] text-pretty md:mt-12 md:max-w-2xl md:text-lg">
@@ -318,20 +258,16 @@ export default function AboutPage() {
                 email details, so a second contact button would only repeat it.
                 Full width in the phone card; from md a centered button at the
                 shared desktop size. */}
-            <button
-              type="button"
-              onClick={openCalendly}
-              className={`mt-8 ${primaryButton} md:mx-auto md:mt-10 md:w-auto md:min-w-[280px] md:px-10`}
-            >
-              Book a Strategy Call
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <p className="mt-5 text-[13px] tracking-[0.15em] uppercase text-[#8A837B]">Free · No obligation</p>
+            <div className="mt-8 flex flex-col items-center md:mt-10">
+              <button type="button" onClick={openCalendly} className={BTN_PRIMARY}>
+                {CTA_LABEL}
+              </button>
+              <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-[#8A837B]">{CTA_NOTE}</p>
+            </div>
           </div>
         </section>
 
         <FooterSection />
-        <CalendlyModal isOpen={isCalendlyOpen} onClose={() => setIsCalendlyOpen(false)} />
       </main>
     </>
   );

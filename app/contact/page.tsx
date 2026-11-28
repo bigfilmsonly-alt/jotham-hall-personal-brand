@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { FooterSection } from "@/components/landing/footer-section";
-import { CalendlyModal } from "@/components/calendly-modal";
+import { useBooking } from "@/components/booking-provider";
 import { ContactForm, DirectContactList } from "@/components/landing/contact-modal";
 import { SiteHeader } from "@/components/site-header";
 
@@ -46,15 +45,15 @@ const faqs = [
 ];
 
 export default function ContactPage() {
-  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
-  const openCalendly = () => setIsCalendlyOpen(true);
+  const { open: openBooking } = useBooking();
+  const openCalendly = () => openBooking();
 
   return (
     <>
       <SiteHeader />
       {/* The footer ends the page with its own clearance for the tab bar. */}
       <main className="min-h-screen bg-background">
-        <header className="px-6 pt-28 pb-10 text-center md:mx-auto md:max-w-3xl md:px-10 md:pt-[clamp(5rem,13vh,8rem)] md:pb-16">
+        <header className="px-6 pt-14 pb-10 text-center md:mx-auto md:max-w-3xl md:px-10 md:pt-[clamp(3rem,8vh,5rem)] md:pb-16">
           <Image
             src="/jotham-hall-headshot-480.jpg"
             alt="Jotham Hall"
@@ -144,7 +143,6 @@ export default function ContactPage() {
         <FooterSection />
       </main>
 
-      <CalendlyModal isOpen={isCalendlyOpen} onClose={() => setIsCalendlyOpen(false)} />
     </>
   );
 }

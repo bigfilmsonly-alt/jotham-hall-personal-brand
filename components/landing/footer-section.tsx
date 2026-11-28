@@ -3,37 +3,36 @@
 import { useState } from "react";
 import Link from "next/link";
 import { saveRecord } from "@/lib/supabase";
+import { CONTACT, PERSON, PROOF_LINE } from "@/lib/brand";
 
 /*
-  The close of /about, /credits, /contact, /services (and its four pages) and
-  /speaking. On a phone it is one centered column, and every link group fills
-  even rows. The footer itself always runs the full width; from md up its
-  contents sit in the centered max-w-6xl row, with the groups in a max-w-xl
-  column, and from lg up the direct lines, the site links and the email
-  capture stand side by side as three columns, in the same order.
+  The full footer, at the close of every page, Home included. On a phone it is
+  one centered column, and every link group fills even rows. The footer itself
+  always runs the full width; from md up its contents sit in the centered
+  max-w-6xl row, with the groups in a max-w-xl column, and from lg up the
+  direct lines, the site links and the email capture stand side by side as
+  three columns, in the same order.
 
   The pages end with their own closing call to action right above this, so the
   footer carries no booking button of its own. Links point only at live routes:
   /insights redirects to /about (next.config.mjs), so it is not listed.
-
-  data-site-footer lets the floating "Book a Call" step aside once the closing
-  block and the footer reach the screen (components/floating-cta.tsx).
 */
 
 const contactLines = [
-  { label: "Call", value: "(510) 680-9100", href: "tel:+15106809100" },
-  { label: "Text", value: "(510) 693-4083", href: "sms:+15106934083" },
-  { label: "Email", value: "bigfilmsonly@gmail.com", href: "mailto:bigfilmsonly@gmail.com" },
+  { label: "Call", value: CONTACT.call, href: CONTACT.callHref },
+  { label: "Text", value: CONTACT.text, href: CONTACT.textHref },
+  { label: "Email", value: CONTACT.email, href: CONTACT.emailHref },
 ];
 
-// Six: three even rows of two.
+// Six: three even rows of two. Success Upgrade is the sister site, where the
+// systems offer and mentorship live.
 const exploreLinks = [
   { name: "About", href: "/about" },
   { name: "TV Credits", href: "/credits" },
   { name: "Services", href: "/services" },
   { name: "Ventures", href: "/ventures" },
-  { name: "Speaking", href: "/speaking" },
   { name: "Contact", href: "/contact" },
+  { name: "Success Upgrade", href: "https://www.successupgrade.ai", external: true },
 ];
 
 // Four: two even rows of two.
@@ -70,12 +69,6 @@ function FooterEmailForm() {
     e.preventDefault();
     if (!email || status === "loading") return;
     setStatus("loading");
-
-    const { createClient } = await import("@supabase/supabase-js");
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-    );
 
     const saved = await saveRecord("email_captures", { email, source: "footer_newsletter" });
     void saved;
@@ -135,7 +128,8 @@ export function FooterSection() {
           <p className="mx-auto mt-4 max-w-[300px] text-[15px] leading-relaxed text-balance text-[#B8B0A8] md:mt-5 md:max-w-md md:text-[17px]">
             I build the systems that run and grow your business.
           </p>
-          <p className="mt-3 text-[11px] tracking-[0.15em] uppercase text-[#8A837B] md:mt-4 md:text-xs">Based in Miami Beach</p>
+          <p className="mt-3 text-[11px] tracking-[0.15em] uppercase text-[#8A837B] md:mt-4 md:text-xs">Based in {PERSON.city}</p>
+          <p className="mx-auto mt-5 max-w-[320px] text-balance text-[13px] leading-relaxed text-[#8A837B] md:max-w-xl">{PROOF_LINE}</p>
         </div>
 
         {/* The three groups: one column up to lg, then side by side, the
@@ -164,12 +158,21 @@ export function FooterSection() {
             <ul className="mt-3 grid grid-cols-2">
               {exploreLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="flex min-h-[44px] items-center justify-center text-sm text-[#B8B0A8] transition-colors hover:text-[#FAF8F5]"
-                  >
-                    {link.name}
-                  </Link>
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      className="flex min-h-[44px] items-center justify-center text-sm text-[#B8B0A8] transition-colors hover:text-[#FAF8F5]"
+                    >
+                      {link.name}
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="flex min-h-[44px] items-center justify-center text-sm text-[#B8B0A8] transition-colors hover:text-[#FAF8F5]"
+                    >
+                      {link.name}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -195,9 +198,10 @@ export function FooterSection() {
           <section aria-labelledby="footer-insights" className="px-6 pt-12 md:px-0 lg:pt-0">
             <SectionLabel id="footer-insights">Insights by Email</SectionLabel>
             <p className="mx-auto mt-4 mb-5 max-w-[300px] text-[15px] leading-relaxed text-balance text-[#B8B0A8] md:max-w-sm md:text-base">
-              Notes on AI systems and business from a producer with 50+ TV credits.
+              Notes on AI systems and running a business.
             </p>
             <FooterEmailForm />
+            <p className="mt-3 text-[13px] text-[#8A837B]">One email a week, no spam, unsubscribe any time.</p>
           </section>
         </div>
 
@@ -236,18 +240,23 @@ export function FooterSection() {
               </a>
             </span>
           </p>
+          <p className="text-xs text-[#8A837B]">
+            <Link href="/privacy" className="inline-flex min-h-[44px] items-center px-2 transition-colors hover:text-[#FAF8F5]">
+              Privacy
+            </Link>
+            <span aria-hidden="true" className="text-[#3D3A35]">|</span>
+            <Link href="/terms" className="inline-flex min-h-[44px] items-center px-2 transition-colors hover:text-[#FAF8F5]">
+              Terms
+            </Link>
+          </p>
           <p className="text-xs tracking-[0.15em] uppercase text-[#8A837B]">
             &copy; {new Date().getFullYear()} Jotham Hall
           </p>
         </div>
       </div>
 
-      {/*
-        Clearance for the fixed tab bar (h-20 plus the safe area) with room to
-        spare, the same 9rem the pages use (pb-36). Without it the last line
-        sat under the bar and could not be scrolled into view.
-      */}
-      <div aria-hidden="true" style={{ height: "calc(9rem + env(safe-area-inset-bottom, 0px))" }} />
+      {/* Room under the last line, and the iPhone home indicator's safe area. */}
+      <div aria-hidden="true" style={{ height: "calc(3rem + env(safe-area-inset-bottom, 0px))" }} />
     </footer>
   );
 }

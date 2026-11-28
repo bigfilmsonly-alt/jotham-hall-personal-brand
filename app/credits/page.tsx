@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { CreditsContent } from "./credits-content";
+import { CONFIRMED_CREDITS } from "@/lib/brand";
 
 // The root layout's title template appends "| Jotham Hall", so the page title
 // stops before it. Open Graph titles skip the template, so they carry it.
 export const metadata: Metadata = {
   title: "Television Credits & Filmography",
   description:
-    "Jotham Hall's TV credits: 50+ across 15 years for Hallmark, Food Network, VH1, MTV, USA Network, NBC, and BET, including Temptation Island.",
+    "Jotham Hall's TV credits: 15 years producing network TV, 50+ shows on Hallmark, Food Network, NBC, USA Network, VH1, MTV, and BET.",
   keywords: [
     "Jotham Hall credits",
     "Jotham Hall filmography",
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Television Credits & Filmography | Jotham Hall",
     description:
-      "50+ television credits across 15 years. Reality and competition series for Hallmark, Food Network, VH1, MTV, USA Network, NBC, and BET.",
+      "15 years producing network TV. 50+ shows. Reality and competition series for Hallmark, Food Network, NBC, USA Network, VH1, MTV, and BET.",
     url: "https://jothamhall.com/credits",
     siteName: "Jotham Hall",
     type: "profile",
@@ -47,7 +48,7 @@ const personSchema = {
   image: "https://jothamhall.com/jotham-hall-headshot.jpg",
   jobTitle: "Television Producer & AI Systems Architect",
   description:
-    "Television producer with 50+ credits across 15 years (Hallmark, Food Network, VH1, MTV, USA Network, NBC, BET). Founder of Success Upgrade and Big Films Only.",
+    "Television producer: 15 years producing network TV, 50+ shows, 7 networks (Hallmark, Food Network, NBC, USA Network, VH1, MTV, BET). Founder of Success Upgrade and Big Films Only.",
   homeLocation: { "@type": "Place", name: "Miami Beach, Florida" },
   worksFor: [
     {
@@ -74,19 +75,10 @@ const personSchema = {
   ],
 };
 
-const creditsList = [
-  { name: "Finding Mr. Christmas", company: "Hallmark Channel" },
-  { name: "Ciao House", company: "Food Network" },
-  { name: "Temptation Island", company: "USA Network" },
-  { name: "Snake in the Grass", company: "NBC" },
-  { name: "After Happily Ever After", company: "BET" },
-  { name: "Flavor of Love", company: "VH1" },
-  { name: "Rock of Love", company: "VH1" },
-  { name: "I Love Money", company: "VH1" },
-  { name: "For the Love of Ray J", company: "VH1" },
-  { name: "Real Chance of Love", company: "VH1" },
-  { name: "From G's to Gents", company: "MTV" },
-];
+// The spec's eight confirmed credits only, each with its network. Titles not
+// yet confirmed by Jo stay out of the structured data. No per title role until
+// Jo confirms each one.
+const creditsList = CONFIRMED_CREDITS.map((c) => ({ name: c.title, company: c.network }));
 
 const itemListSchema = {
   "@context": "https://schema.org",
@@ -99,11 +91,7 @@ const itemListSchema = {
       "@type": "TVSeries",
       name: credit.name,
       productionCompany: { "@type": "Organization", name: credit.company },
-      contributor: {
-        "@type": "Person",
-        name: "Jotham Hall",
-        roleName: "Talent Producer",
-      },
+      contributor: { "@type": "Person", name: "Jotham Hall" },
     },
   })),
 };
